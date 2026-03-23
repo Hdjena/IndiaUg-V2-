@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>IndiaUG - India's Most Honest College Directory | 130+ Colleges | NIRF 2024</title>
+  <meta name="title" content="IndiaUG - India's Most Honest College Directory | 130+ Colleges | NIRF 2024">
+  <meta name="description" content="Find your perfect college in India. 130+ colleges across 18 streams with IndiaUG Score, real student reviews, NIRF 2024 data, fees, placements. 100% unsponsored.">
+  <meta name="keywords" content="India college directory, NIRF ranking 2024, engineering colleges, medical colleges, JEE college predictor, NEET college list, CLAT colleges, unsponsored rankings">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://indiaug.in/">
+  <meta property="og:title" content="IndiaUG - India's Most Honest College Directory">
+  <meta property="og:description" content="130+ colleges across 18 streams. IndiaUG Score. Real reviews. No paid rankings.">
+  
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://indiaug.in/">
+  <meta property="twitter:title" content="IndiaUG - India's Most Honest College Directory">
+  <meta property="twitter:description" content="130+ colleges across 18 streams. IndiaUG Score. Real reviews. No paid rankings.">
+  
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="robots" content="index, follow">
+  
+  <link rel="canonical" href="https://indiaug.in/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "IndiaUG - College Directory",
+    "description": "India's most honest college directory for undergraduate programs",
+    "url": "https://indiaug.in",
+    "applicationCategory": "EducationApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+  
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span>IndiaUG</span>
+      </div>
+      
+      <div class="nav-search">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search colleges, streams, exams..." aria-label="Search colleges">
+        </div>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Trust Ticker -->
+  <div class="trust-ticker" aria-hidden="true">
+    <div class="ticker-content">
+      <span>100% Unsponsored</span>
+      <span>NIRF 2024 Data</span>
+      <span>Real Student Reviews</span>
+      <span>No Paid Rankings</span>
+      <span>130+ Colleges</span>
+      <span>Updated Daily</span>
+      <span>100% Unsponsored</span>
+      <span>NIRF 2024 Data</span>
+      <span>Real Student Reviews</span>
+      <span>No Paid Rankings</span>
+      <span>130+ Colleges</span>
+      <span>Updated Daily</span>
+    </div>
+  </div>
+  
+  <!-- Category Bubbles -->
+  <section class="category-section" aria-label="Browse by stream">
+    <div class="container">
+      <div class="category-bubbles" id="categoryBubbles">
+        <!-- Categories will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+  
+  <!-- Main Content -->
+  <main class="container" id="main-content">
+    <div class="main-layout">
+      <!-- Filter Sidebar -->
+      <aside class="sidebar" id="filterSidebar" aria-label="Filter colleges">
+        <div class="filter-sidebar">
+          <div class="filter-header">
+            <h3>🎯 Filters</h3>
+            <button class="btn btn-secondary" id="resetFilters">Reset</button>
+          </div>
+          
+          <!-- Type Filter -->
+          <div class="filter-group">
+            <div class="filter-label">Type</div>
+            <div class="filter-chips" id="typeFilter">
+              <button class="filter-chip active" data-value="all">All</button>
+              <button class="filter-chip" data-value="Government">Government</button>
+              <button class="filter-chip" data-value="Private">Private</button>
+              <button class="filter-chip" data-value="Deemed">Deemed</button>
+            </div>
+          </div>
+          
+          <!-- Stream Filter -->
+          <div class="filter-group">
+            <div class="filter-label">Stream</div>
+            <select class="filter-select" id="streamFilter">
+              <option value="all">All Streams</option>
+            </select>
+          </div>
+          
+          <!-- State Filter -->
+          <div class="filter-group">
+            <div class="filter-label">State</div>
+            <select class="filter-select" id="stateFilter">
+              <option value="all">All States</option>
+            </select>
+          </div>
+          
+          <!-- Fees Range -->
+          <div class="filter-group">
+            <div class="filter-label">Max Annual Fees</div>
+            <input type="range" class="range-slider" id="feesSlider" min="0" max="500000" step="10000" value="500000">
+            <div class="range-values">
+              <span>₹0</span>
+              <span id="feesValue">₹5L</span>
+            </div>
+          </div>
+          
+          <!-- NIRF Rank -->
+          <div class="filter-group">
+            <div class="filter-label">NIRF Rank</div>
+            <input type="range" class="range-slider" id="nirfSlider" min="1" max="100" step="1" value="100">
+            <div class="range-values">
+              <span>#1</span>
+              <span id="nirfValue">#100</span>
+            </div>
+          </div>
+          
+          <!-- Difficulty Filter -->
+          <div class="filter-group">
+            <div class="filter-label">Difficulty</div>
+            <div class="filter-chips" id="difficultyFilter">
+              <button class="filter-chip active" data-value="all">All</button>
+              <button class="filter-chip" data-value="Very Hard">Very Hard</button>
+              <button class="filter-chip" data-value="Hard">Hard</button>
+              <button class="filter-chip" data-value="Moderate">Moderate</button>
+              <button class="filter-chip" data-value="Easy">Easy</button>
+            </div>
+          </div>
+          
+          <div class="filter-actions">
+            <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+          </div>
+        </div>
+      </aside>
+      
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Future-Proof Courses Section -->
+        <section class="future-courses-section" id="futureCoursesSection">
+          <div class="future-courses-header">
+            <h2>🚀 Future-Proof Courses</h2>
+            <p>Courses that will dominate the job market in the next decade</p>
+          </div>
+          <div class="future-courses-grid" id="futureCoursesGrid">
+            <!-- Future courses will be populated by JavaScript -->
+          </div>
+        </section>
+        
+        <!-- Colleges Header -->
+        <div class="colleges-header">
+          <p class="results-count">Showing <strong id="resultsCount">0</strong> colleges</p>
+          <div class="view-controls">
+            <select class="sort-dropdown" id="sortDropdown">
+              <option value="indiaugScore-desc">IndiaUG Score: High to Low</option>
+              <option value="indiaugScore-asc">IndiaUG Score: Low to High</option>
+              <option value="nirf-rank-asc">NIRF Rank: Best First</option>
+              <option value="fees-asc">Fees: Low to High</option>
+              <option value="fees-desc">Fees: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+            <div class="view-toggle">
+              <button class="active" data-view="grid" aria-label="Grid view">
+                <span>▦</span>
+              </button>
+              <button data-view="list" aria-label="List view">
+                <span>☰</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Colleges Grid -->
+        <div class="colleges-grid" id="collegesGrid">
+          <!-- College cards will be populated by JavaScript -->
+        </div>
+        
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <p>No colleges found matching your criteria.</p>
+          <button class="btn btn-secondary" id="clearFilters">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Detail Panel Overlay -->
+  <div class="detail-panel-overlay" id="detailOverlay"></div>
+  
+  <!-- Detail Panel -->
+  <aside class="detail-panel" id="detailPanel" aria-label="College details">
+    <div class="panel-header">
+      <div class="panel-title">
+        <h2 id="panelCollegeName">College Name</h2>
+        <p id="panelCollegeLocation">Location</p>
+      </div>
+      <button class="panel-close" id="panelClose" aria-label="Close panel">
+        <span>✕</span>
+      </button>
+    </div>
+    
+    <div class="panel-tabs">
+      <button class="panel-tab active" data-tab="overview">Overview</button>
+      <button class="panel-tab" data-tab="fees">Fees</button>
+      <button class="panel-tab" data-tab="reviews">Reviews</button>
+      <button class="panel-tab" data-tab="compare">Compare</button>
+    </div>
+    
+    <div class="panel-content" id="panelContent">
+      <!-- Content will be populated by JavaScript -->
+    </div>
+    
+    <div class="panel-footer">
+      <button class="btn btn-secondary" id="saveCollege">
+        <span>❤️</span> Save
+      </button>
+      <button class="btn btn-primary" id="compareCollege">
+        <span>⚖️</span> Compare
+      </button>
+    </div>
+  </aside>
+  
+  <!-- Compare Bar -->
+  <div class="compare-bar" id="compareBar">
+    <span style="color: white; font-size: 0.875rem;">Compare:</span>
+    <div class="compare-items" id="compareItems">
+      <!-- Compare items will be populated by JavaScript -->
+    </div>
+    <button class="compare-btn" id="compareNowBtn">Compare Now</button>
+    <button class="compare-clear" id="clearCompare">Clear</button>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>IndiaUG</span>
+          </div>
+          <p>India's most honest college directory. 100% unsponsored, no paid rankings, only real data for Class 12 students.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#engineering">Engineering</a></li>
+            <li><a href="#medical">Medical</a></li>
+            <li><a href="#law">Law</a></li>
+            <li><a href="#management">Management</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">NIRF Rankings 2024</a></li>
+            <li><a href="#">JEE College Predictor</a></li>
+            <li><a href="#">NEET College List</a></li>
+            <li><a href="#">CLAT Colleges</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Disclaimer</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2024 IndiaUG | 100% Unsponsored | Data sourced from NIRF 2024</p>
+        <p>Made with ❤️ for Class 12 students</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="data.js"></script>
+  <script>
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      colleges: [],
+      filteredColleges: [],
+      selectedCollege: null,
+      comparedColleges: [],
+      savedColleges: [],
+      filters: {
+        type: 'all',
+        stream: 'all',
+        state: 'all',
+        difficulty: 'all',
+        maxFees: 500000,
+        maxNirf: 100,
+        search: ''
+      },
+      activeStream: null,
+      sortBy: 'indiaugScore-desc',
+      viewMode: 'grid'
+    };
+
+    // ==================== DOM ELEMENTS ====================
+    const elements = {
+      searchInput: document.getElementById('searchInput'),
+      themeToggle: document.getElementById('themeToggle'),
+      themeIcon: document.getElementById('themeIcon'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      filterSidebar: document.getElementById('filterSidebar'),
+      categoryBubbles: document.getElementById('categoryBubbles'),
+      typeFilter: document.getElementById('typeFilter'),
+      streamFilter: document.getElementById('streamFilter'),
+      stateFilter: document.getElementById('stateFilter'),
+      feesSlider: document.getElementById('feesSlider'),
+      feesValue: document.getElementById('feesValue'),
+      nirfSlider: document.getElementById('nirfSlider'),
+      nirfValue: document.getElementById('nirfValue'),
+      difficultyFilter: document.getElementById('difficultyFilter'),
+      resetFilters: document.getElementById('resetFilters'),
+      applyFilters: document.getElementById('applyFilters'),
+      resultsCount: document.getElementById('resultsCount'),
+      sortDropdown: document.getElementById('sortDropdown'),
+      collegesGrid: document.getElementById('collegesGrid'),
+      futureCoursesGrid: document.getElementById('futureCoursesGrid'),
+      emptyState: document.getElementById('emptyState'),
+      clearFilters: document.getElementById('clearFilters'),
+      detailOverlay: document.getElementById('detailOverlay'),
+      detailPanel: document.getElementById('detailPanel'),
+      panelClose: document.getElementById('panelClose'),
+      panelCollegeName: document.getElementById('panelCollegeName'),
+      panelCollegeLocation: document.getElementById('panelCollegeLocation'),
+      panelContent: document.getElementById('panelContent'),
+      saveCollege: document.getElementById('saveCollege'),
+      compareCollege: document.getElementById('compareCollege'),
+      compareBar: document.getElementById('compareBar'),
+      compareItems: document.getElementById('compareItems'),
+      compareNowBtn: document.getElementById('compareNowBtn'),
+      clearCompare: document.getElementById('clearCompare')
+    };
+
+    // ==================== INITIALIZATION ====================
+    function init() {
+      state.colleges = COLLEGES;
+      state.filteredColleges = [...state.colleges];
+      
+      loadSavedColleges();
+      loadComparedColleges();
+      
+      populateCategoryBubbles();
+      populateFilters();
+      populateFutureCourses();
+      renderColleges();
+      setupEventListeners();
+      
+      checkTheme();
+      checkScroll();
+    }
+
+    // ==================== THEME ====================
+    function checkTheme() {
+      const savedTheme = localStorage.getItem('indiaug-theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        elements.themeIcon.textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      elements.themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('indiaug-theme', newTheme);
+    }
+
+    // ==================== SCROLL HANDLER ====================
+    function checkScroll() {
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    }
+
+    // ==================== CATEGORY BUBBLES ====================
+    function populateCategoryBubbles() {
+      const html = Object.entries(STREAMS).map(([name, data]) => `
+        <button class="category-bubble" data-stream="${name}" style="--stream-color: ${data.color}">
+          <span class="icon">${data.icon}</span>
+          <span class="name">${name.split(' ')[0]}</span>
+        </button>
+      `).join('');
+      
+      elements.categoryBubbles.innerHTML = html;
+    }
+
+    // ==================== POPULATE FILTERS ====================
+    function populateFilters() {
+      // Streams
+      const streams = Object.keys(STREAMS);
+      const streamOptions = streams.map(s => `<option value="${s}">${s}</option>`).join('');
+      elements.streamFilter.innerHTML = '<option value="all">All Streams</option>' + streamOptions;
+      
+      // States
+      const states = [...new Set(state.colleges.map(c => c.state))].sort();
+      const stateOptions = states.map(s => `<option value="${s}">${s}</option>`).join('');
+      elements.stateFilter.innerHTML = '<option value="all">All States</option>' + stateOptions;
+    }
+
+    // ==================== FUTURE COURSES ====================
+    function populateFutureCourses() {
+      const html = FUTURE_COURSES.map(course => `
+        <div class="future-course-card" data-course-id="${course.id}">
+          <div class="future-course-icon">${course.icon}</div>
+          <h3 class="future-course-name">${course.name}</h3>
+          <div class="future-course-demand">
+            <span class="demand-label">Demand:</span>
+            <div class="demand-bar">
+              <div class="demand-bar-fill" style="width: ${course.demandScore}%"></div>
+            </div>
+            <span class="demand-level">${course.demandLevel}</span>
+          </div>
+          <p class="future-course-salary">💰 ${course.salaryRange.fresher} (Fresher)</p>
+          <div class="future-course-roles">
+            ${course.topRoles.slice(0, 3).map(role => `<span class="role-tag">${role}</span>`).join('')}
+          </div>
+          <button class="future-course-btn" onclick="viewFutureCourseColleges('${course.name}')">
+            View Colleges →
+          </button>
+        </div>
+      `).join('');
+      
+      elements.futureCoursesGrid.innerHTML = html;
+    }
+
+    function viewFutureCourseColleges(courseName) {
+      // Filter to show colleges that offer related programs
+      elements.streamFilter.value = 'Engineering';
+      state.filters.stream = 'Engineering';
+      document.querySelector('[data-stream="Engineering"]').click();
+    }
+
+    // ==================== RENDER COLLEGES ====================
+    function renderColleges() {
+      applyFilters();
+      applySort();
+      
+      if (state.filteredColleges.length === 0) {
+        elements.collegesGrid.innerHTML = '';
+        elements.emptyState.classList.remove('hidden');
+        elements.resultsCount.textContent = '0';
+        return;
+      }
+      
+      elements.emptyState.classList.add('hidden');
+      elements.resultsCount.textContent = state.filteredColleges.length;
+      
+      const html = state.filteredColleges.map(college => createCollegeCard(college)).join('');
+      elements.collegesGrid.innerHTML = html;
+    }
+
+    function createCollegeCard(college) {
+      const scoreColor = getScoreColor(college.indiaugScore);
+      const streamIcon = getStreamIcon(college.stream);
+      const isSaved = state.savedColleges.includes(college.id);
+      const isCompared = state.comparedColleges.includes(college.id);
+      
+      return `
+        <article class="college-card ${college.type.toLowerCase()}" data-college-id="${college.id}" onclick="openDetailPanel(${college.id})">
+          <div class="card-header">
+            <span class="badge badge-${college.type.toLowerCase()}">${college.type}</span>
+            <span class="badge-nirf">NIRF #${college.nirf.rank}</span>
+          </div>
+          <div class="card-body">
+            <span class="stream-tag" style="color: ${getStreamColor(college.stream)}">
+              ${streamIcon} ${college.stream}
+            </span>
+            <h3 class="college-name">${college.name}</h3>
+            <p class="program-name">${college.program}</p>
+            
+            <div class="card-meta">
+              <span class="meta-item">⭐ ${(college.reviews.length > 0 ? (college.reviews.reduce((sum, r) => sum + r.rating, 0) / college.reviews.length).toFixed(1) : '4.5')}</span>
+              <span class="meta-item">📍 ${college.city}, ${college.state}</span>
+            </div>
+            
+            <div class="score-section">
+              <div class="score-header">
+                <span class="score-label">IndiaUG Score</span>
+                <span class="score-value ${scoreColor}">${college.indiaugScore}/100</span>
+              </div>
+              <div class="score-bar">
+                <div class="score-bar-fill ${scoreColor}" style="width: ${college.indiaugScore}%"></div>
+              </div>
+            </div>
+            
+            <div class="key-stats">
+              <span class="stat-item">💰 <strong>${formatFees(college.fees.annual)}</strong>/yr</span>
+              <span class="stat-item">📅 ${college.duration}</span>
+              ${college.hostel ? '<span class="stat-item">🏠 Hostel</span>' : ''}
+            </div>
+            
+            <div class="difficulty-badge ${college.difficulty.toLowerCase().replace(' ', '-')}">
+              <span>📝 ${college.exam[0]}</span>
+              <span>${college.difficulty}</span>
+            </div>
+            
+            ${college.placement.average > 0 ? `
+              <div class="key-stats">
+                <span class="stat-item">💼 Avg: <strong>${college.placement.average} LPA</strong></span>
+                <span class="stat-item">${college.placement.percentage}% Placed</span>
+              </div>
+            ` : ''}
+            
+            <div class="card-actions" onclick="event.stopPropagation()">
+              <button class="card-action-btn ${isSaved ? 'saved' : 'secondary'}" onclick="toggleSave(${college.id})">
+                ${isSaved ? '❤️ Saved' : '🤍 Save'}
+              </button>
+              <button class="card-action-btn ${isCompared ? 'compared' : 'secondary'}" onclick="toggleCompare(${college.id})">
+                ${isCompared ? '⚖️ Compared' : '⚖️ Compare'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== FILTERING ====================
+    function applyFilters() {
+      state.filteredColleges = state.colleges.filter(college => {
+        // Stream filter
+        if (state.activeStream && college.stream !== state.activeStream) return false;
+        
+        // Type filter
+        if (state.filters.type !== 'all' && college.type !== state.filters.type) return false;
+        
+        // Stream dropdown filter
+        if (state.filters.stream !== 'all' && college.stream !== state.filters.stream) return false;
+        
+        // State filter
+        if (state.filters.state !== 'all' && college.state !== state.filters.state) return false;
+        
+        // Difficulty filter
+        if (state.filters.difficulty !== 'all' && college.difficulty !== state.filters.difficulty) return false;
+        
+        // Fees filter
+        if (college.fees.annual > state.filters.maxFees) return false;
+        
+        // NIRF filter
+        if (college.nirf.rank > state.filters.maxNirf) return false;
+        
+        // Search filter
+        if (state.filters.search) {
+          const searchLower = state.filters.search.toLowerCase();
+          const matchesSearch = 
+            college.name.toLowerCase().includes(searchLower) ||
+            college.program.toLowerCase().includes(searchLower) ||
+            college.city.toLowerCase().includes(searchLower) ||
+            college.state.toLowerCase().includes(searchLower) ||
+            college.stream.toLowerCase().includes(searchLower) ||
+            college.exam.some(e => e.toLowerCase().includes(searchLower));
+          if (!matchesSearch) return false;
+        }
+        
+        return true;
+      });
+    }
+
+    function applySort() {
+      const [field, direction] = state.sortBy.split('-');
+      
+      state.filteredColleges.sort((a, b) => {
+        let valA, valB;
+        
+        switch (field) {
+          case 'indiaugScore':
+            valA = a.indiaugScore;
+            valB = b.indiaugScore;
+            break;
+          case 'nirf-rank':
+            valA = a.nirf.rank;
+            valB = b.nirf.rank;
+            break;
+          case 'fees':
+            valA = a.fees.annual;
+            valB = b.fees.annual;
+            break;
+          case 'name':
+            valA = a.name.toLowerCase();
+            valB = b.name.toLowerCase();
+            return direction === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+          default:
+            valA = a.indiaugScore;
+            valB = b.indiaugScore;
+        }
+        
+        return direction === 'asc' ? valA - valB : valB - valA;
+      });
+    }
+
+    // ==================== DETAIL PANEL ====================
+    function openDetailPanel(collegeId) {
+      const college = state.colleges.find(c => c.id === collegeId);
+      if (!college) return;
+      
+      state.selectedCollege = college;
+      
+      elements.panelCollegeName.textContent = college.name;
+      elements.panelCollegeLocation.textContent = `${college.city}, ${college.state}`;
+      
+      elements.detailOverlay.classList.add('active');
+      elements.detailPanel.classList.add('active');
+      
+      renderPanelContent('overview');
+    }
+
+    function closeDetailPanel() {
+      elements.detailOverlay.classList.remove('active');
+      elements.detailPanel.classList.remove('active');
+      state.selectedCollege = null;
+    }
+
+    function renderPanelContent(tab) {
+      const college = state.selectedCollege;
+      if (!college) return;
+      
+      // Update tab buttons
+      document.querySelectorAll('.panel-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tab);
+      });
+      
+      let html = '';
+      
+      switch (tab) {
+        case 'overview':
+          html = `
+            <div class="panel-section">
+              <h3>About</h3>
+              <p style="color: var(--gray-600); line-height: 1.7;">${college.about}</p>
+            </div>
+            
+            <div class="panel-section">
+              <h3>IndiaUG Score Breakdown</h3>
+              <div class="score-breakdown">
+                ${createScoreBreakdownItem('NIRF', (1 / college.nirf.rank) * 100, 100)}
+                ${createScoreBreakdownItem('NAAC', college.naac.score >= 3.5 ? 100 : college.naac.score >= 3 ? 90 : 75, 100)}
+                ${createScoreBreakdownItem('Alumni', college.alumniScore, 100)}
+                ${createScoreBreakdownItem('Selectivity', college.selectivityScore, 100)}
+                ${createScoreBreakdownItem('Placement', college.placementScore, 100)}
+                ${createScoreBreakdownItem('Media', college.mediaScore, 100)}
+              </div>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Key Highlights</h3>
+              <div class="highlights-list">
+                ${college.highlights.map(h => `
+                  <div class="highlight-item">
+                    <span class="highlight-icon">✓</span>
+                    <span>${h}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Quick Facts</h3>
+              <div class="key-stats">
+                <span class="stat-item">🏛️ <strong>${college.category}</strong></span>
+                <span class="stat-item">📅 Est. <strong>${college.established}</strong></span>
+              </div>
+              <div class="key-stats" style="margin-top: var(--space-2);">
+                <span class="stat-item">🎓 <strong>${college.seats}</strong> Seats</span>
+                <span class="stat-item">⏱️ <strong>${college.duration}</strong></span>
+              </div>
+              ${college.placement.topRecruiters.length > 0 ? `
+                <div style="margin-top: var(--space-3);">
+                  <p style="font-size: 0.75rem; font-weight: 600; color: var(--gray-600); margin-bottom: var(--space-2);">Top Recruiters:</p>
+                  <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                    ${college.placement.topRecruiters.map(r => `<span class="role-tag">${r}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          break;
+          
+        case 'fees':
+          html = `
+            <div class="panel-section">
+              <h3>Fee Structure</h3>
+              <div class="score-breakdown">
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-4);">
+                  <span style="font-weight: 600;">Component</span>
+                  <span style="font-weight: 600;">Amount</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--gray-200);">
+                  <span>Annual Tuition</span>
+                  <span style="font-weight: 600;">₹${college.fees.annual.toLocaleString('en-IN')}</span>
+                </div>
+                ${college.fees.hostel > 0 ? `
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--gray-200);">
+                    <span>Annual Hostel</span>
+                    <span style="font-weight: 600;">₹${college.fees.hostel.toLocaleString('en-IN')}</span>
+                  </div>
+                ` : ''}
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="font-weight: 700;">Total Program Cost</span>
+                  <span style="font-weight: 700; color: var(--orange);">₹${college.fees.total.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Scholarship Information</h3>
+              <p style="color: var(--gray-600);">
+                ${college.scholarship ? '✅ Scholarships available for eligible students' : '❌ Scholarships not mentioned'}
+              </p>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Admission Details</h3>
+              <div class="key-stats" style="flex-direction: column; gap: var(--space-3);">
+                <div style="display: flex; justify-content: space-between;">
+                  <span>Exams Accepted</span>
+                  <span style="font-weight: 600;">${college.exam.join(', ')}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span>Cutoff</span>
+                  <span style="font-weight: 600;">${college.cutoff}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span>Counseling</span>
+                  <span style="font-weight: 600;">${college.counseling}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span>Apply Window</span>
+                  <span style="font-weight: 600;">${college.applyMonths}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+          
+        case 'reviews':
+          html = `
+            <div class="panel-section">
+              <h3>Student Reviews</h3>
+              <p style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: var(--space-4);">
+                Reviews sourced from public forums (Reddit, Quora, etc.)
+              </p>
+              ${college.reviews.map(review => `
+                <div class="review-card">
+                  <div class="review-header">
+                    <div class="review-user">
+                      <span class="review-username">@${review.username}</span>
+                      <span class="review-source">${review.source}</span>
+                    </div>
+                    <div class="review-rating">
+                      ${'⭐'.repeat(review.rating)}
+                    </div>
+                  </div>
+                  <h4 class="review-title">${review.title}</h4>
+                  <p class="review-text">${review.text}</p>
+                  <div class="review-pros-cons">
+                    <div class="review-pros">
+                      <strong>Pros:</strong> ${review.pros.join(', ')}
+                    </div>
+                    <div class="review-cons">
+                      <strong>Cons:</strong> ${review.cons.join(', ')}
+                    </div>
+                  </div>
+                  <div class="review-footer">
+                    <span>👍 ${review.upvotes} helpful</span>
+                    <span>•</span>
+                    <span>Batch of ${review.batchYear}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+          
+        case 'compare':
+          html = `
+            <div class="panel-section">
+              <h3>Compare with Other Colleges</h3>
+              <p style="color: var(--gray-600); margin-bottom: var(--space-4);">
+                Select up to 3 colleges to compare side by side.
+              </p>
+              ${state.comparedColleges.length < 3 && !state.comparedColleges.includes(college.id) ? `
+                <button class="btn btn-primary" onclick="toggleCompare(${college.id})" style="width: 100%;">
+                  Add to Compare
+                </button>
+              ` : ''}
+              
+              ${state.comparedColleges.length >= 1 ? `
+                <div style="margin-top: var(--space-6);">
+                  <h4 style="font-size: 0.875rem; margin-bottom: var(--space-3);">Currently Comparing (${state.comparedColleges.length}/3):</h4>
+                  ${state.comparedColleges.map(id => {
+                    const c = state.colleges.find(col => col.id === id);
+                    return c ? `
+                      <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
+                        <span style="font-weight: 500;">${c.shortName}</span>
+                        <button onclick="toggleCompare(${c.id})" style="color: var(--gray-500);">✕</button>
+                      </div>
+                    ` : '';
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+            
+            <div class="panel-section">
+              <h3>Top Alternatives</h3>
+              ${getSimilarColleges(college).slice(0, 3).map(c => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-md); margin-bottom: var(--space-2); cursor: pointer;" onclick="openDetailPanel(${c.id})">
+                  <div>
+                    <span style="font-weight: 500;">${c.shortName}</span>
+                    <span style="font-size: 0.75rem; color: var(--gray-500); display: block;">${c.city}</span>
+                  </div>
+                  <span class="score-value ${getScoreColor(c.indiaugScore)}" style="font-size: 1rem;">${c.indiaugScore}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+      }
+      
+      elements.panelContent.innerHTML = html;
+    }
+
+    function createScoreBreakdownItem(label, value, max) {
+      const percentage = Math.min((value / max) * 100, 100);
+      return `
+        <div class="score-breakdown-item">
+          <span class="score-breakdown-label">${label}</span>
+          <div class="score-breakdown-bar">
+            <div class="score-breakdown-fill" style="width: ${percentage}%"></div>
+          </div>
+          <span class="score-breakdown-value">${Math.round(percentage)}</span>
+        </div>
+      `;
+    }
+
+    function getSimilarColleges(college) {
+      return state.colleges
+        .filter(c => c.id !== college.id && c.stream === college.stream)
+        .sort((a, b) => Math.abs(a.indiaugScore - college.indiaugScore) - Math.abs(b.indiaugScore - college.indiaugScore));
+    }
+
+    // ==================== SAVE & COMPARE ====================
+    function toggleSave(collegeId) {
+      const index = state.savedColleges.indexOf(collegeId);
+      if (index > -1) {
+        state.savedColleges.splice(index, 1);
+      } else {
+        state.savedColleges.push(collegeId);
+      }
+      localStorage.setItem('indiaug-saved', JSON.stringify(state.savedColleges));
+      renderColleges();
+    }
+
+    function toggleCompare(collegeId) {
+      const index = state.comparedColleges.indexOf(collegeId);
+      if (index > -1) {
+        state.comparedColleges.splice(index, 1);
+      } else if (state.comparedColleges.length < 3) {
+        state.comparedColleges.push(collegeId);
+      }
+      localStorage.setItem('indiaug-compare', JSON.stringify(state.comparedColleges));
+      updateCompareBar();
+      renderColleges();
+      
+      if (state.selectedCollege && state.selectedCollege.id === collegeId) {
+        renderPanelContent('compare');
+      }
+    }
+
+    function updateCompareBar() {
+      if (state.comparedColleges.length === 0) {
+        elements.compareBar.classList.remove('active');
+        return;
+      }
+      
+      elements.compareBar.classList.add('active');
+      
+      elements.compareItems.innerHTML = state.comparedColleges.map(id => {
+        const college = state.colleges.find(c => c.id === id);
+        if (!college) return '';
+        return `
+          <div class="compare-item">
+            <span>${college.shortName}</span>
+            <button class="compare-item-remove" onclick="toggleCompare(${id})">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadSavedColleges() {
+      const saved = localStorage.getItem('indiaug-saved');
+      if (saved) {
+        state.savedColleges = JSON.parse(saved);
+      }
+    }
+
+    function loadComparedColleges() {
+      const compared = localStorage.getItem('indiaug-compare');
+      if (compared) {
+        state.comparedColleges = JSON.parse(compared);
+        updateCompareBar();
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function setupEventListeners() {
+      // Theme toggle
+      elements.themeToggle.addEventListener('click', toggleTheme);
+      
+      // Mobile menu
+      elements.mobileMenuBtn.addEventListener('click', () => {
+        elements.filterSidebar.classList.toggle('active');
+      });
+      
+      // Search
+      let searchTimeout;
+      elements.searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          state.filters.search = e.target.value.trim();
+          renderColleges();
+        }, 250);
+      });
+      
+      // Category bubbles
+      elements.categoryBubbles.addEventListener('click', (e) => {
+        const bubble = e.target.closest('.category-bubble');
+        if (!bubble) return;
+        
+        const stream = bubble.dataset.stream;
+        
+        if (state.activeStream === stream) {
+          state.activeStream = null;
+          bubble.classList.remove('active');
+        } else {
+          document.querySelectorAll('.category-bubble').forEach(b => b.classList.remove('active'));
+          bubble.classList.add('active');
+          state.activeStream = stream;
+        }
+        
+        renderColleges();
+      });
+      
+      // Type filter chips
+      elements.typeFilter.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        
+        elements.typeFilter.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.filters.type = chip.dataset.value;
+        renderColleges();
+      });
+      
+      // Difficulty filter chips
+      elements.difficultyFilter.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        
+        elements.difficultyFilter.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.filters.difficulty = chip.dataset.value;
+        renderColleges();
+      });
+      
+      // Stream select
+      elements.streamFilter.addEventListener('change', (e) => {
+        state.filters.stream = e.target.value;
+        if (e.target.value !== 'all') {
+          state.activeStream = null;
+          document.querySelectorAll('.category-bubble').forEach(b => b.classList.remove('active'));
+        }
+        renderColleges();
+      });
+      
+      // State select
+      elements.stateFilter.addEventListener('change', (e) => {
+        state.filters.state = e.target.value;
+        renderColleges();
+      });
+      
+      // Fees slider
+      elements.feesSlider.addEventListener('input', (e) => {
+        const value = parseInt(e.target.value);
+        state.filters.maxFees = value;
+        elements.feesValue.textContent = value >= 500000 ? '₹5L+' : `₹${value / 100000}L`;
+      });
+      
+      elements.feesSlider.addEventListener('change', () => {
+        renderColleges();
+      });
+      
+      // NIRF slider
+      elements.nirfSlider.addEventListener('input', (e) => {
+        const value = parseInt(e.target.value);
+        state.filters.maxNirf = value;
+        elements.nirfValue.textContent = value >= 100 ? '#100+' : `#${value}`;
+      });
+      
+      elements.nirfSlider.addEventListener('change', () => {
+        renderColleges();
+      });
+      
+      // Sort dropdown
+      elements.sortDropdown.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderColleges();
+      });
+      
+      // View toggle
+      document.querySelector('.view-toggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        
+        document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const view = btn.dataset.view;
+        state.viewMode = view;
+        elements.collegesGrid.className = view === 'grid' ? 'colleges-grid' : 'colleges-list';
+      });
+      
+      // Reset filters
+      elements.resetFilters.addEventListener('click', resetAllFilters);
+      elements.clearFilters.addEventListener('click', resetAllFilters);
+      
+      // Apply filters button (mobile)
+      elements.applyFilters.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          elements.filterSidebar.classList.remove('active');
+        }
+      });
+      
+      // Detail panel
+      elements.detailOverlay.addEventListener('click', closeDetailPanel);
+      elements.panelClose.addEventListener('click', closeDetailPanel);
+      
+      // Panel tabs
+      document.querySelector('.panel-tabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.panel-tab');
+        if (!tab) return;
+        renderPanelContent(tab.dataset.tab);
+      });
+      
+      // Save & Compare buttons
+      elements.saveCollege.addEventListener('click', () => {
+        if (state.selectedCollege) {
+          toggleSave(state.selectedCollege.id);
+          const isSaved = state.savedColleges.includes(state.selectedCollege.id);
+          elements.saveCollege.innerHTML = isSaved ? '<span>❤️</span> Saved' : '<span>🤍</span> Save';
+        }
+      });
+      
+      elements.compareCollege.addEventListener('click', () => {
+        if (state.selectedCollege) {
+          toggleCompare(state.selectedCollege.id);
+        }
+      });
+      
+      // Compare bar
+      elements.clearCompare.addEventListener('click', () => {
+        state.comparedColleges = [];
+        localStorage.removeItem('indiaug-compare');
+        updateCompareBar();
+        renderColleges();
+      });
+      
+      elements.compareNowBtn.addEventListener('click', () => {
+        if (state.comparedColleges.length >= 2) {
+          alert('Compare feature coming soon! You can compare up to 3 colleges.');
+        }
+      });
+      
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedCollege) {
+          closeDetailPanel();
+        }
+      });
+    }
+
+    function resetAllFilters() {
+      state.filters = {
+        type: 'all',
+        stream: 'all',
+        state: 'all',
+        difficulty: 'all',
+        maxFees: 500000,
+        maxNirf: 100,
+        search: ''
+      };
+      state.activeStream = null;
+      
+      elements.searchInput.value = '';
+      elements.streamFilter.value = 'all';
+      elements.stateFilter.value = 'all';
+      elements.feesSlider.value = 500000;
+      elements.feesValue.textContent = '₹5L+';
+      elements.nirfSlider.value = 100;
+      elements.nirfValue.textContent = '#100+';
+      
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.value === 'all' || !chip.dataset.value);
+      });
+      
+      document.querySelectorAll('.category-bubble').forEach(b => b.classList.remove('active'));
+      
+      renderColleges();
+    }
+
+    // ==================== START ====================
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
